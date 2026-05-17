@@ -1,0 +1,22 @@
+urls:
+    MAIN_BASE_URL: "https://titania.saeima.lv"
+    TRANSCRIPT_BASE_URL: "https://titania.saeima.lv/LIVS14/SaeimaLIVS2_DK.nsf/DK?ReadForm&calendar=1"       # this will be crawled for unique URL appendices
+    TRANSCRIPT_URL: "https://titania.saeima.lv/LIVS14/SaeimaLIVS2_DK.nsf/DK?ReadForm&nr="                   # unique URL appendix will get added to this
+    VOTING_URL: "https://titania.saeima.lv/LIVS14/SaeimaLIVS2_DK.nsf"
+    MP_TERMS_URL: "https://titania.saeima.lv/Personal/Deputati/Saeima14_DepWeb_Public.nsf/deputies"               
+    
+data:
+    MEETING_URL_PATH: "data/meeting_urls.csv"
+    VOTE_URL_PATH: "data/vote_urls.csv"
+    VOTES_PATH: "data/parliament_votes.csv"
+    PARTY_MASK_PATH: "data/parliament_partymask.csv"          
+
+party_clrs:
+    JV : "#5169d7" 
+    LPV: "#d05c56"
+    PRO : "#7ea5dd"
+    Nacionāļi : "#4d7a7b"
+    AS : "#6fbbb0"
+    ZZS : "#8a4bcf" 
+    ST! : '#d88740'
+    Neatkarīgs: "#b0c1c2"

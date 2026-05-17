@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
+  <script src="app.js"></script>
+
+  <meta charset="UTF-8">
+</head>
+
+<body>
+ <style>
+
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+    }
+
+    #lineplot {
+      width: 100%;
+      height: 200px;
+    }
+
+    #legend {
+      display: grid;
+      grid-template-columns: repeat(8, max-content);
+      justify-content: center;   /* centers the whole grid */
+      gap: 8px 20px;              /* row gap / column gap */
+      margin: 30px 0 0 0;
+  }
+    #network {
+        width: 40%;
+        height: 500px;
+        margin-top: 0px;
+        border: 1px solid #ccc;
+    }
+
+    #mpplot {
+        width: 60%;
+        height: 500px;
+        margin-top: 0px;
+    }
+    
+    #network-row {
+        display: flex;
+        gap: 20px;
+
+        width: 100%;
+        margin-top: 10px;
+
+        align-items: flex-start;
+    }
+
+    #network-date {
+      font-weight: bold;
+      margin: 0 0 0 0;
+      text-align: left;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h1>14. Saeimas balsojumu mijiedarbības</h1>
+
+  <p>Balsojumu tīklu (network) analīzei izmantoti <a href="https://titania.saeima.lv/">Saeimas mājaslapā</a> publiskotie balsojumu protokoli, nodalot balsojumus "par", "pret" un "nebalso/atturas". Gadījumi, kad deputāts izvēlas neparādīties balsojuma protokolā, netiek nošķirti no deputāta prombūtnēm vai periodiem bez mandāta.<br><br>Zemāk atainota <b>vidējā balsojumu korelācija</b> starp Kariņa 2. valdības koalīciju veidojošajo partiju (JV, NA, AS) pārstāvjiem (<i>zaļā krāsā</i>) un starp Siliņas valdības koalīciju veidojošajo partiju (JV, PRO, ZZS) pārstāvjiem (<i>zilā krāsā</i>) gan koalīcijas pastāvēšanas laikā, gan ārpus tā. <u>Skaidri iezīmējas koalīcijas nomaiņas brīdis</u>, ko var skaidrot gan tas, ka katra koalīcija ir īstenojusi gana atšķirīgu un opozīcijas partijām bieži nepieņemamu politiku, gan tas, ka opozīcijas pārstāvji nebalso kopā ar koalīcijas pārstāvjiem principa pēc. Šī analīze nevar identificēt balsojumu korelācijas izmaiņu iemeslus. Redzama arī <u>visnotaļ augsta koalīcijas disciplīna</u>. Īsajā Kariņa 2.valdības pastāvēšanas laikā koalīcijas deputātu vidējā balsojumu korelācija mēneša griezumoslielākoties bijusi virs 0.9 (maksimālā iespējamā vērtība: 1.0). Siliņas valdības laikā tā kopumā bijusi zemāka, taču arīdzan pārsvarā virs 0.8.<br><br>Klikšķinot uz marķieriem korelāciju grafikā, ir iespējams nomainīt mēnesi, kuram atbilstošais <b>deputātu tīkls</b> tiek atainots zemāk esošajā grafikā pa kreisi. Tīklā tiek atainotas tikai tās saiknes starp deputātiem (šķautnes), kuru korelācija pārsniedz 0.3, un biezākas šķautnes liecina par stiprāku korelāciju attiecīgo deputātu starpā.<br><br>Klikšķinot uz individuāliem deputātiem tīklā, var apskatīt attiecīgā deputāta stiprākās saiknes un (grafikā pa labi) arī <b>vidējo korelāciju starp šī deputāta un katras partijas deputātu balsojumiem</b> 14.Saeimas darbības laikā. Iespējams, interesantākais (lai arī ne pārsteidzošs), ko šāds skats uz datiem norāda, ir salīdzinoši augstās korelācijas AS un NA deputātu starpā arī Siliņas valdības laikā, kamēr Kariņa valdības laikā PRO un ZZS pārstāvju balsojumi izteikti korelēja tikai konkrētās partijas ietvaros.</p>
+
+  <div id="cohesionplot"></div>
+
+  <div id="legend"></div>
+  <div id="network-date"></div>
+  <div id="network-row">
+    <div id="network"></div>
+    <div id="mpplot"></div>
+  </div>
+
+  <p>Grafiks zemāk ataino <b>tīkla <a href="https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.community.quality.modularity.html">modularitāti</a></b> jeb to, cik izteikti ir tīklā esošie grupējumi, noteiktu, izmantojot <i>greedy modularity maximisation</i>. Modularitāte praktiski šķiet mazliet mazāk informatīva nekā grafiks lapas augšpusē, jo tā neietver informāciju par deputātu piederību grupām (partijām vai koalīcijai/opozīcijai). Tiesa, arī relatīvi augstas modularitātes vērtības (virs ~0.4) lielākoties iezīmē mēnešus, kurus raksturo skaidrs koalīcijas balsojumu nošķīrums no opozīcijas. </p>
+  <div id="lineplot1"></div>
+  <!-- <div id="lineplot2"></div> -->
+
+
+</body>
+
+</html>

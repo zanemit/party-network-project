@@ -1,0 +1,12 @@
+# Ignore raw sensitive data files
+*.xlsx
+*.xls
+*.csv
+
+# Ignore any local environment or virtual env folders
+.env
+venv/
+__pycache__/
+
+# Optional: ignore system files
+.DS_Store
